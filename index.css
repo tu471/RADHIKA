@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif-display: "Cormorant Garamond", Georgia, serif;
+  --font-script: "Great Vibes", cursive;
+  --font-sans-ui: "Plus Jakarta Sans", system-ui, sans-serif;
+
+  --color-offwhite: #faf7f0;
+  --color-cream: #f3ede0;
+  --color-ivory: #fffdf8;
+  --color-yellow-sun: #facc15;
+  --color-yellow-marigold: #eab308;
+  --color-yellow-amber: #b87d00;
+  --color-ink-warm: #241d10;
+  --color-ink-muted: #5c4f3a;
+}
+
+@layer base {
+  html {
+    background-color: #faf7f0;
+    color: #241d10;
+    font-family: var(--font-sans-ui);
+    scroll-padding-top: 84px;
+    overflow-x: clip;
+    max-width: 100%;
+  }
+
+  body {
+    overflow-x: clip;
+    max-width: 100%;
+    -webkit-tap-highlight-color: rgba(234, 179, 8, 0.2);
+  }
+
+  section[id] {
+    scroll-margin-top: 84px;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  /* Custom subtle warm yellow scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #f3ede0;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #dfc378;
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #ca8a04;
+  }
+}
+
+.font-display {
+  font-family: var(--font-serif-display);
+}
+
+.font-calligraphy {
+  font-family: var(--font-script);
+}
+
+.font-ui {
+  font-family: var(--font-sans-ui);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes heroDollyIn {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.07) translate3d(-0.8%, -0.4%, 0);
+  }
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes candlelightFlicker {
+  0%, 100% {
+    opacity: 0.65;
+  }
+  35% {
+    opacity: 0.82;
+  }
+  70% {
+    opacity: 0.7;
+  }
+}
+
+.hero-dolly-in {
+  animation: heroDollyIn 28s ease-in-out infinite;
+  will-change: transform;
+}
+
+.hero-candlelight-shimmer {
+  animation: candlelightFlicker 7s ease-in-out infinite;
+  will-change: opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
